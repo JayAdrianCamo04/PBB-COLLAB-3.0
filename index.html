@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBB Fan Vote — Pinoy Big Brother: Collab 3.0</title>
+<meta name="description" content="Unofficial fan poll for Pinoy Big Brother: Collab 3.0. Vote to save your favourite Kapuso and Kapamilya housemates and follow the fan leaderboard.">
+<style>
+  /* ---------- Theme tokens ---------- */
+  :root, [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #070b1a;
+    --bg-2: #0d1226;
+    --card: #111830;
+    --card-2: #18213f;
+    --text: #f5f7ff;
+    --muted: #a5adc8;
+    --line: rgba(255,255,255,.09);
+    --accent: #ffb703;
+    --accent-2: #ff6b35;
+    --accent-grad: linear-gradient(135deg, #ffc940, #ff6b35);
+    --kapuso: #3ba2ff;
+    --kapamilya: #ff5a5f;
+    --gold: #ffd166; --silver: #d7dbea; --bronze: #e5985f;
+    --shadow: 0 14px 34px rgba(0,0,0,.45);
+    --glow: rgba(255,183,3,.28);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f8fc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --card-2: #eef1f8;
+    --text: #0f1428;
+    --muted: #5b6380;
+    --line: rgba(15,20,40,.1);
+    --accent: #d99000;
+    --accent-2: #e5561b;
+    --accent-grad: linear-gradient(135deg, #f5b400, #f26a2e);
+    --kapuso: #0b5cab;
+    --kapamilya: #c2151c;
+    --shadow: 0 14px 34px rgba(15,20,40,.08);
+    --glow: rgba(245,180,0,.3);
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    min-height: 100vh; -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(700px 420px at 8% -8%, var(--glow), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(59,162,255,.18), transparent 60%);
+  }
+  a { color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .container { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+  section { scroll-margin-top: 84px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+  .logo { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 1.1rem; }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--card-2);
+    display: grid; place-items: center; box-shadow: 0 6px 16px var(--glow);
+  }
+  .logo-mark svg { width: 30px; height: 30px; display: block; }
+  .header-right { display: flex; align-items: center; gap: .4rem; }
+  .nav { display: flex; gap: .25rem; }
+  .nav a { padding: .5rem .85rem; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; transition: .2s; }
+  .nav a:hover { color: var(--text); background: var(--card); }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); display: grid; place-items: center; transition: .2s; color: var(--text);
+  }
+  .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  @media (max-width: 560px) { .nav { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 4rem 0 2rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .8rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); font-size: .85rem; font-weight: 600; color: var(--muted);
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #7bffb2; box-shadow: 0 0 0 4px rgba(123,255,178,.2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px rgba(123,255,178,.2);} 50% { box-shadow: 0 0 0 8px rgba(123,255,178,.06);} }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.03em; margin: 1rem 0; font-weight: 900; }
+  h1 .grad { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 58ch; margin: 0 0 1.5rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: 14px;
+    font-weight: 700; border: 1px solid transparent; text-decoration: none; transition: .2s;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--accent-grad); color: #1a1200; box-shadow: 0 8px 20px var(--glow); }
+  [data-theme="dark"] .btn-primary { color: #1a1200; }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { background: var(--card); border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .countdown {
+    display: inline-flex; align-items: center; gap: .4rem; padding: .6rem .95rem; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); font-weight: 600; color: var(--muted); font-size: .95rem;
+  }
+  .countdown strong { color: var(--text); }
+  .countdown[hidden] { display: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem 1.25rem; }
+  .stat .label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+  .stat .value { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; margin-top: .15rem; font-variant-numeric: tabular-nums; }
+  .stat .bar { margin-top: .6rem; }
+  .notice {
+    display: flex; gap: .75rem; align-items: flex-start; margin-top: 1rem; padding: .85rem 1rem; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: .92rem;
+  }
+  .notice svg { width: 20px; height: 20px; flex: none; margin-top: .1rem; color: var(--accent); }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } .hero { padding: 2.5rem 0 1rem; } }
+
+  /* ---------- Section headings ---------- */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin: 2.5rem 0 1.25rem; flex-wrap: wrap; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: .25rem 0 0; }
+
+  /* ---------- Controls ---------- */
+  .controls { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
+  .tabs {
+    display: flex; gap: .35rem; flex-wrap: wrap; padding: .25rem; background: var(--card);
+    border: 1px solid var(--line); border-radius: 16px; flex: 1 1 100%; min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  @media (max-width: 640px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
+  .tab { white-space: nowrap; padding: .55rem .95rem; border-radius: 12px; border: 0; background: transparent; color: var(--muted); font-weight: 600; transition: .2s; }
+  .tab:hover { color: var(--text); }
+  .tab.is-active { background: var(--accent-grad); color: #1a1200; box-shadow: 0 4px 12px var(--glow); }
+  .tab.is-active[data-tab="kapuso"] { background: var(--kapuso); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--kapuso) 40%, transparent); }
+  .tab.is-active[data-tab="kapamilya"], .tab.is-active[data-tab="nominated"] { background: var(--kapamilya); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--kapamilya) 40%, transparent); }
+  .tab.is-active[data-tab="evicted"] { background: var(--card-2); color: var(--muted); box-shadow: none; }
+  .search {
+    display: flex; align-items: center; gap: .5rem; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: .55rem .8rem; flex: 1 1 220px; color: var(--muted);
+  }
+  .search svg { width: 18px; height: 18px; flex: none; }
+  .search input { border: 0; background: transparent; outline: 0; width: 100%; color: var(--text); }
+  .search input::placeholder { color: var(--muted); }
+  .select {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .55rem .8rem;
+    font-weight: 600; color: var(--text);
+  }
+
+  /* ---------- Cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem;
+    display: flex; flex-direction: column; gap: .9rem; transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+  .card.is-evicted { opacity: .78; }
+  .card.is-evicted:hover { transform: none; box-shadow: none; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; overflow: hidden;
+    font-weight: 900; font-size: 24px; letter-spacing: -.02em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 8px 18px rgba(0,0,0,.18);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank {
+    font-weight: 800; font-size: .85rem; padding: .3rem .6rem; border-radius: 999px;
+    background: var(--card-2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .rank-1 { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+  .rank-2 { color: var(--silver); border-color: color-mix(in srgb, var(--silver) 55%, transparent); }
+  .rank-3 { color: var(--bronze); border-color: color-mix(in srgb, var(--bronze) 55%, transparent); }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+  .chip {
+    display: inline-block; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px;
+    background: var(--card-2); color: var(--muted);
+  }
+  .chip-team { background: color-mix(in srgb, var(--team) 16%, transparent); color: var(--team); border: 1px solid color-mix(in srgb, var(--team) 40%, transparent); }
+  .chip-evicted { background: color-mix(in srgb, var(--kapamilya) 14%, transparent); color: var(--kapamilya); border: 1px solid color-mix(in srgb, var(--kapamilya) 40%, transparent); }
+  .card h3 { margin: 0 0 .25rem; font-size: 1.15rem; letter-spacing: -.01em; }
+  .card .job { margin: 0; color: var(--text); font-size: .93rem; font-weight: 600; min-height: 1.4em; }
+  .card .meta { margin: .15rem 0 0; color: var(--muted); font-size: .85rem; min-height: 1.3em; }
+  .card-stats .row { display: flex; align-items: baseline; gap: .3rem; font-size: .9rem; color: var(--muted); }
+  .card-stats strong { color: var(--text); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .pct { margin-left: auto; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: .4rem; }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-grad); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .vote-btn {
+    margin-top: auto; padding: .7rem 1rem; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--card-2); font-weight: 700; transition: .2s;
+  }
+  .vote-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .vote-btn.is-on { background: var(--accent-grad); color: #1a1200; border-color: transparent; box-shadow: 0 6px 16px var(--glow); }
+  .vote-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .stamp {
+    margin-top: auto; padding: .55rem 1rem; border-radius: 14px; text-align: center; font-weight: 700; font-size: .9rem;
+    border: 1px dashed color-mix(in srgb, var(--kapamilya) 55%, transparent); color: var(--kapamilya);
+  }
+  .stamp span { display: block; font-size: .8rem; font-weight: 600; opacity: .9; }
+  .empty { padding: 3rem 1rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 20px; grid-column: 1 / -1; }
+  .empty button { margin-top: .75rem; }
+
+  /* ---------- Leaderboard ---------- */
+  .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: end; margin-bottom: 1.25rem; }
+  .podium.is-short { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .podium.is-short .pod { order: initial !important; }
+  .pod { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.25rem; text-align: center; }
+  .pod .avatar { width: 84px; height: 84px; margin: 0 auto .75rem; font-size: 30px; border-radius: 24px; }
+  .pod h3 { margin: 0; font-size: 1.1rem; }
+  .pod .meta { color: var(--muted); font-size: .88rem; margin: .2rem 0 0; }
+  .pod-1 { order: 2; border-color: color-mix(in srgb, var(--gold) 60%, transparent); box-shadow: 0 0 0 3px rgba(255,209,102,.15); }
+  .pod-2 { order: 1; }
+  .pod-3 { order: 3; }
+  .medal { font-size: 1.6rem; display: block; margin-bottom: .5rem; }
+  .pedestal { height: var(--h, 56px); border-radius: 12px; margin-top: 1rem; background: var(--card-2); display: grid; place-items: center; font-weight: 900; font-size: 1.9rem; letter-spacing: -.03em; }
+  @media (max-width: 640px) {
+    .podium { grid-template-columns: 1fr; }
+    .pod-1, .pod-2, .pod-3 { order: initial; }
+  }
+  .lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+  .lb-row {
+    display: grid; grid-template-columns: 44px 48px minmax(0, 1fr) 140px auto auto; gap: .75rem; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .9rem;
+  }
+  .lb-row.is-picked { border-color: var(--accent); }
+  .lb-row.is-evicted { opacity: .78; }
+  .lb-rank { font-weight: 800; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+  .lb-rank.r1 { color: var(--gold); } .lb-rank.r2 { color: var(--silver); } .lb-rank.r3 { color: var(--bronze); }
+  .lb-row .avatar { width: 44px; height: 44px; border-radius: 12px; font-size: 16px; }
+  .lb-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-cat { font-size: .78rem; color: var(--muted); }
+  .lb-bar { height: 8px; }
+  .lb-votes { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lb-votes small { display: block; color: var(--muted); font-weight: 600; font-size: .75rem; }
+  .lb-vote { padding: .45rem .8rem; border-radius: 10px; font-size: .85rem; margin-top: 0; }
+  .lb-exit { font-size: .82rem; color: var(--kapamilya); font-weight: 700; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .lb-row {
+      grid-template-columns: 26px 40px minmax(0, 1fr) auto;
+      grid-template-areas: "rank avatar who votes" "rank avatar who vote";
+      gap: .35rem .55rem; padding: .6rem .7rem;
+    }
+    .lb-rank { grid-area: rank; } .lb-row .avatar { grid-area: avatar; }
+    .lb-who { grid-area: who; } .lb-votes { grid-area: votes; }
+    .lb-vote, .lb-exit { grid-area: vote; justify-self: end; }
+    .lb-vote { padding: .3rem .65rem; font-size: .8rem; }
+    .lb-name { white-space: normal; line-height: 1.25; }
+    .lb-bar { display: none; }
+    .lb-row .avatar { width: 40px; height: 40px; font-size: 14px; }
+  }
+
+  /* ---------- Nominations ---------- */
+  .chip-nominated { background: color-mix(in srgb, var(--kapamilya) 18%, transparent); color: var(--kapamilya); border: 1px solid color-mix(in srgb, var(--kapamilya) 55%, transparent); animation: nom-pulse 1.8s infinite; }
+  @keyframes nom-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--kapamilya) 40%, transparent); } 60% { box-shadow: 0 0 0 6px transparent; } }
+  .card.is-nominated { border-color: color-mix(in srgb, var(--kapamilya) 70%, transparent); }
+  .card.is-nominated.is-picked { border-color: var(--accent); }
+  .nom-banner {
+    display: flex; gap: .85rem; align-items: center; margin: 0 0 1.25rem; padding: .85rem 1rem; border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--kapamilya) 55%, transparent); background: color-mix(in srgb, var(--kapamilya) 12%, transparent);
+  }
+  .nom-banner .icon { font-size: 1.5rem; }
+  .nom-banner strong { color: var(--text); }
+  .nom-banner .who { display: block; margin-top: .25rem; }
+  .stamp-safe { border-color: var(--line); color: var(--muted); padding: .6rem .4rem; font-size: .84rem; white-space: nowrap; }
+  .btn-sm { padding: .5rem .85rem; font-size: .88rem; border-radius: 12px; }
+  .btn-sm:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-nom { border-color: color-mix(in srgb, var(--kapamilya) 50%, transparent); }
+  .btn-nom:hover { border-color: var(--kapamilya); }
+  .btn-nom[aria-expanded="true"] { background: var(--card-2); }
+  .nom-editor { margin: 0 0 1.25rem; padding: 1rem; border-radius: 16px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: .9rem; }
+  .nom-editor-head > strong { display: block; margin-bottom: .15rem; }
+  .nom-editor-head span strong { display: inline; }
+  .nom-editor-head span { color: var(--muted); font-size: .88rem; }
+  .nom-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .9rem; }
+  .nom-group-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-bottom: .4rem; display: flex; justify-content: space-between; gap: .5rem; }
+  .nom-count { color: var(--text); font-variant-numeric: tabular-nums; }
+  .nom-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .nom-chip { padding: .45rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); font-weight: 600; font-size: .88rem; transition: .2s; }
+  .nom-chip:hover { border-color: var(--kapamilya); }
+  .nom-chip[aria-pressed="true"] { background: var(--kapamilya); border-color: var(--kapamilya); color: #fff; }
+  .nom-editor-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .lb-tools { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+  .lb-divider { list-style: none; padding: .9rem .25rem .25rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .nom-status { font-size: .9rem; font-weight: 700; color: var(--text); }
+  .nom-status.is-complete { color: #7bffb2; }
+  [data-theme="light"] .nom-status.is-complete { color: #0f8a4f; }
+  .nom-chip[data-full="true"]:not([aria-pressed="true"]) { opacity: .45; }
+  .lb-nom { color: var(--kapamilya); font-weight: 700; }
+  .lb-row.is-nominated { border-color: color-mix(in srgb, var(--kapamilya) 60%, transparent); }
+  .lb-safe { color: var(--muted); }
+
+  /* ---------- Footer, toast, confetti ---------- */
+  footer { margin-top: 4rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; }
+  .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .footer-inner .col { max-width: 70ch; }
+  .link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: .92rem; }
+  .link-btn:hover { color: var(--text); }
+  .toast {
+    position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 20px);
+    background: var(--text); color: var(--bg); padding: .75rem 1.1rem; border-radius: 14px;
+    font-weight: 600; opacity: 0; pointer-events: none; transition: .25s; z-index: 100; max-width: calc(100% - 2rem);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="PBB Fan Vote home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <defs><linearGradient id="eye-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc940"/><stop offset="1" stop-color="#ff6b35"/></linearGradient></defs>
+          <path d="M4 24c6-9 13-13 20-13s14 4 20 13c-6 9-13 13-20 13S10 33 4 24z" stroke="url(#eye-grad)" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="7.5" fill="url(#eye-grad)"/>
+          <circle cx="24" cy="24" r="3" fill="#070b1a"/>
+        </svg>
+      </span>
+      <span id="site-title">PBB Fan Vote</span>
+    </a>
+    <div class="header-right">
+      <nav class="nav" aria-label="Sections">
+        <a href="#vote">Vote</a>
+        <a href="#leaderboard">Leaderboard</a>
+      </nav>
+      <button class="icon-btn" id="share-btn" title="Share this poll" aria-label="Share this poll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-btn" title="Toggle theme" aria-label="Toggle light / dark theme">
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span><span id="hero-eyebrow">Pinoy Big Brother: Collab 3.0 · Unofficial fan poll</span></span>
+      <h1>Sino ang<br><span class="grad">Big Winner</span> mo?</h1>
+      <p class="lead" id="hero-lead">Pick your favourite Kapuso and Kapamilya housemate. Change your mind any time, then check the fan leaderboard and rally your fellow fans.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#vote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5 5 5M12 6v12"/></svg>
+          <span id="hero-cta-text">Vote now</span>
+        </a>
+        <a class="btn btn-ghost" href="#leaderboard">See results</a>
+        <span class="countdown" id="schedule-nom" hidden></span>
+        <span class="countdown" id="schedule" hidden></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">Total fan votes</div><div class="value" id="stat-total">0</div></div>
+        <div class="stat"><div class="label">Housemates in the house</div><div class="value" id="stat-active">0</div></div>
+        <div class="stat">
+          <div class="label">Your votes</div><div class="value" id="stat-picks">0 / 0</div>
+          <div class="bar"><i id="stat-picks-bar" style="width:0%"></i></div>
+        </div>
+      </div>
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div>
+          This is an <strong>unofficial fan poll</strong> run by fans, not by the show. Votes here are for fun and are stored only in this browser.
+          When housemates are nominated, the official vote-to-save happens through the show's official voting platform (the Maya app).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vote -->
+  <section id="vote">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="vote-title">Cast your vote</h2>
+          <p class="sub" id="vote-sub">Pick your favourite Kapuso and Kapamilya housemate. One vote per team — tap again to withdraw.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-nom" id="nom-edit-btn" aria-expanded="false" aria-controls="nom-editor">✏️ Edit nominations</button>
+      </div>
+      <div class="nom-editor" id="nom-editor" hidden></div>
+      <div class="nom-banner" id="nom-banner" hidden aria-live="polite"></div>
+      <div class="controls">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Teams"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Search housemates…" aria-label="Search housemates">
+        </label>
+        <select class="select" id="type" aria-label="Filter by housemate type">
+          <option value="all">All housemates</option>
+          <option value="celebrity">Celebrity</option>
+          <option value="regular">Regular</option>
+        </select>
+        <select class="select" id="sort" aria-label="Sort housemates">
+          <option value="popular">Most votes</option>
+          <option value="az">Name A–Z</option>
+        </select>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section id="leaderboard">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Fan leaderboard</h2>
+          <p class="sub" id="lb-sub">All housemates of the season, ranked by fan votes.</p>
+        </div>
+        <div class="lb-tools">
+          <select class="select" id="lb-scope" aria-label="Leaderboard filter">
+            <option value="all">All housemates</option>
+            <option value="kapuso">Kapuso only</option>
+            <option value="kapamilya">Kapamilya only</option>
+            <option value="nominated">This week’s nominees</option>
+          </select>
+          <button class="btn btn-ghost" id="export-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <div class="podium" id="podium"></div>
+      <ol class="lb-list" id="lb-list"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="col">
+      <strong id="footer-title">PBB Fan Vote</strong> is an unofficial fan poll for <em>Pinoy Big Brother: Collab 3.0</em>.
+      It is not affiliated with GMA Network, ABS-CBN Studios, or the show. Housemate details reflect the cast as of <span id="footer-asof">December 2026</span>.
+      Votes are saved in this browser only; nothing is sent to a server.
+    </div>
+    <button class="link-btn" id="reset-btn">Reset my votes</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* =====================================================================
+   HOW TO KEEP THIS POLL UP TO DATE
+   - HOUSEMATES lists every housemate of the season. `evicted` is the
+     day number they left (remove the field or omit it while they are
+     still in the house). Day 1 = CONFIG.seasonStart.
+   - NOMINATIONS: open the page and use “✏️ Edit nominations” to tick the
+     housemates who are up for eviction. The poll then switches to
+     “Vote to Save” for those housemates only; with nobody nominated it
+     is a plain fan vote. To make a nomination permanent for every
+     visitor, add `nominated: true` to that housemate below.
+   - Add `image: 'https://…/photo.jpg'` to a housemate to show a photo
+     instead of initials.
+   - CONFIG.nextNomination / nextEviction drive the two countdowns.
+   - Counts start at 0. To combine votes from many visitors you need a
+     backend: put your fetch() call inside submitVote().
+   ===================================================================== */
+const CONFIG = {
+  title: 'PBB Fan Vote',
+  show: 'Pinoy Big Brother: Collab 3.0',
+  seasonStart: '2026-10-24',          // Day 1 inside Kuya's house
+  nextNomination: '2027-01-03',       // scheduled nomination day (date only)
+  nextEviction: '2027-01-09',         // scheduled eviction night (date only)
+  nomineesPerTeam: 3,                 // a nomination round = 3 Kapuso + 3 Kapamilya = 6 housemates
+  asOf: 'December 2026',
+  // Set e.g. '2027-05-31T23:59:59' to close voting automatically; null keeps it open.
+  deadline: null,
+  storageKey: 'pbb-fanvote.v1',
+};
+
+const TEAMS = [
+  { id: 'kapuso', name: 'Kapuso' },
+  { id: 'kapamilya', name: 'Kapamilya' },
+];
+const TYPES = {
+  celebrity: 'Celebrity',
+  regular: 'Regular',
+};
+
+const HOUSEMATES = [
+  /* ---- Kapuso — still in the house ---- */
+  { id: 'ahtisa', name: 'Ahtisa Manalo', team: 'kapuso', type: 'celebrity', age: 29, hometown: 'Quezon', job: 'Actress and beauty queen', entered: 58, colors: ['#4cc9f0', '#1d70b8'] },
+  { id: 'allen', name: 'Allen Ansay', team: 'kapuso', type: 'celebrity', age: 22, hometown: 'Camarines Sur', job: 'Actor', entered: 23, colors: ['#38b6ff', '#0b3d91'] },
+  { id: 'anthony', name: 'Anthony Constantino', team: 'kapuso', type: 'celebrity', age: 24, hometown: 'California, USA', job: 'Actor and model', entered: 1, colors: ['#5e60ce', '#1d3557'] },
+  { id: 'bela', name: 'Bela Arcal', team: 'kapuso', type: 'regular', age: 29, hometown: 'Cavite', job: 'Overseas factory worker', entered: 1, colors: ['#00b4d8', '#0077b6'] },
+  { id: 'lans', name: 'Lans Nagal', team: 'kapuso', type: 'regular', age: 24, hometown: 'Cavite', job: 'Veterinary student and content creator', entered: 1, colors: ['#2a9df4', '#1b4ed6'] },
+  { id: 'lexi', name: 'Lexi Gonzales', team: 'kapuso', type: 'celebrity', age: 26, hometown: 'Cavite', job: 'Actress', entered: 30, colors: ['#90caf9', '#1565c0'] },
+  { id: 'mikee', name: 'Mikee Quintos', team: 'kapuso', type: 'celebrity', age: 28, hometown: 'Manila', job: 'Actress', entered: 1, colors: ['#3f8efc', '#1e40af'] },
+  { id: 'winwyn', name: 'Winwyn Marquez', team: 'kapuso', type: 'celebrity', age: 34, hometown: 'Parañaque', job: 'Actress and beauty queen', entered: 1, colors: ['#a2d2ff', '#1d70b8'] },
+  { id: 'yza', name: 'Yza Uy', team: 'kapuso', type: 'regular', age: 23, hometown: 'Quezon City', job: 'Beauty queen and entrepreneur', entered: 30, colors: ['#0096c7', '#023e8a'] },
+
+  /* ---- Kapamilya — still in the house ---- */
+  { id: 'andre', name: 'Andre Flores', team: 'kapamilya', type: 'regular', age: 27, hometown: 'Cebu', job: 'Professional basketball player and entrepreneur', entered: 58, colors: ['#ff758f', '#c9184a'] },
+  { id: 'eugene', name: 'Eugene Reggio', team: 'kapamilya', type: 'regular', age: 23, hometown: 'United Kingdom', job: 'Model', entered: 30, colors: ['#ff8fab', '#d90429'] },
+  { id: 'gehlee', name: 'Gehlee Dangca', team: 'kapamilya', type: 'celebrity', age: 19, hometown: 'Las Piñas', job: 'Performer', entered: 1, colors: ['#f72585', '#b5179e'] },
+  { id: 'jeo', name: 'Jeo Ong', team: 'kapamilya', type: 'regular', age: 18, hometown: 'Palawan', job: 'Content creator', entered: 1, colors: ['#ff6b6b', '#c1121f'] },
+  { id: 'lorelaine', name: 'Lorelaine Sañosa', team: 'kapamilya', type: 'celebrity', age: 23, hometown: 'Quezon City', job: 'Dance choreographer', entered: 23, colors: ['#ff9e00', '#d00000'] },
+  { id: 'nathan', name: 'Nathan Garcia', team: 'kapamilya', type: 'celebrity', age: 18, hometown: 'Cebu', job: 'Actor and model', entered: 1, colors: ['#f94144', '#9d0208'] },
+  { id: 'primo', name: 'Primo Alterado', team: 'kapamilya', type: 'regular', age: 20, hometown: 'Taguig', job: 'Content creator', entered: 1, colors: ['#e5383b', '#6a040f'] },
+  { id: 'race', name: 'Race Matias', team: 'kapamilya', type: 'celebrity', age: 29, hometown: 'Muntinlupa', job: 'Actor', entered: 30, colors: ['#ff5d8f', '#a4133c'] },
+  { id: 'victoria', name: 'Victoria Vargas', team: 'kapamilya', type: 'regular', age: 23, hometown: 'Quezon City', job: 'Fashion designer', entered: 30, colors: ['#ff4d6d', '#800f2f'] },
+
+  /* ---- Evicted ---- */
+  { id: 'daniela', name: 'Daniela Stranner', team: 'kapamilya', type: 'celebrity', age: 24, hometown: 'Pampanga', job: 'Actress', entered: 23, evicted: 57, colors: ['#ffb3c1', '#a4133c'] },
+  { id: 'ronnie', name: 'Ronnie Pasamba', team: 'kapuso', type: 'regular', age: 19, hometown: 'Bulacan', job: 'Student-athlete', entered: 23, evicted: 57, colors: ['#64dfdf', '#0a9396'] },
+  { id: 'raheel', name: 'Raheel Bhyria', team: 'kapuso', type: 'celebrity', age: 24, hometown: 'Las Piñas', job: 'Actor and boxer', entered: 1, evicted: 50, colors: ['#48cae4', '#0077b6'] },
+  { id: 'shea', name: 'Shea Valerio', team: 'kapamilya', type: 'regular', age: 19, hometown: 'Rizal', job: 'Tourism student and beauty queen', entered: 1, evicted: 50, colors: ['#ffc8dd', '#ff4d6d'] },
+  { id: 'nicole', name: 'Nicole Fortuna', team: 'kapuso', type: 'regular', age: 21, hometown: 'Bohol', job: 'Model', entered: 1, evicted: 29, colors: ['#bde0fe', '#355070'] },
+  { id: 'cianne', name: 'Cianne Dominguez', team: 'kapamilya', type: 'celebrity', age: 25, hometown: 'Rizal', job: 'TV personality and singer', entered: 1, evicted: 29, colors: ['#ffadad', '#bc4749'] },
+  { id: 'ethan', name: 'Ethan Benares', team: 'kapuso', type: 'regular', age: 20, hometown: 'Bacolod', job: 'Student-athlete', entered: 1, evicted: 22, colors: ['#61a5c2', '#1d3557'] },
+  { id: 'calix', name: 'Calix Esguerra', team: 'kapamilya', type: 'regular', age: 18, hometown: 'Pampanga', job: 'Pageant king and model', entered: 1, evicted: 22, colors: ['#e0aaff', '#7b2cbf'] },
+];
+
+/* ---------- State ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const systemTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+const state = {
+  tab: 'all',        // all | kapuso | kapamilya | nominated | evicted
+  lbScope: 'all',    // leaderboard filter: all | kapuso | kapamilya | nominated (independent of the ballot tab)
+  query: '',
+  type: 'all',
+  sort: 'popular',
+  picks: {},         // teamId -> housemateId
+  nominations: new Set(), // housemateIds currently up for eviction
+  nomEditorOpen: false,
+  theme: systemTheme,
+  closed: false,
+};
+// Versioned so a new season of this file starts with no nominations (the plain fan vote).
+const NOMINATION_KEY = CONFIG.storageKey + '.nominations.v2';
+
+function parseNominations(list) {
+  const ids = Array.isArray(list) ? list : String(list || '').split(',');
+  return new Set(ids.map((s) => String(s).trim()).filter((id) => HOUSEMATES.some((h) => h.id === id && isActive(h))));
+}
+function saveNominations() {
+  try { localStorage.setItem(NOMINATION_KEY, JSON.stringify([...state.nominations])); } catch (_) {}
+  // Keep the address bar in sync so a reload (or a copied link) shows the same nominations.
+  const hash = state.nominations.size ? `#nom=${[...state.nominations].join(',')}` : '';
+  try { history.replaceState(null, '', location.pathname + location.search + hash); } catch (_) {}
+}
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}');
+    if (saved && typeof saved === 'object') {
+      if (saved.picks && typeof saved.picks === 'object') state.picks = saved.picks;
+      if (saved.theme === 'light' || saved.theme === 'dark') state.theme = saved.theme;
+    }
+  } catch (_) { /* ignore corrupted storage */ }
+  for (const [team, id] of Object.entries(state.picks)) {
+    const h = HOUSEMATES.find((x) => x.id === id);
+    if (!h || h.team !== team || h.evicted) delete state.picks[team];
+  }
+  // Nominations: a shared link (#nom=id,id) wins, then this browser's edits, then the file defaults.
+  const fromLink = location.hash.match(/nom=([^&]+)/);
+  if (fromLink) {
+    state.nominations = parseNominations(decodeURIComponent(fromLink[1]));
+    saveNominations();
+    return;
+  }
+  try {
+    const savedNom = JSON.parse(localStorage.getItem(NOMINATION_KEY) || 'null');
+    state.nominations = Array.isArray(savedNom) ? parseNominations(savedNom) : new Set(HOUSEMATES.filter((h) => h.nominated).map((h) => h.id));
+  } catch (_) {
+    state.nominations = new Set(HOUSEMATES.filter((h) => h.nominated).map((h) => h.id));
+  }
+}
+function save() {
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ picks: state.picks, theme: state.theme })); } catch (_) {}
+}
+
+/* ---------- Dates (Day 1 = seasonStart) ---------- */
+function dayDate(n) {
+  const [y, m, d] = CONFIG.seasonStart.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + (n - 1));
+  return dt;
+}
+const fmtDate = (dt) => dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const dateFromStr = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+
+/* ---------- Derived data ---------- */
+const teamOf = (h) => TEAMS.find((t) => t.id === h.team);
+const teamColorVar = (h) => h.team === 'kapuso' ? 'var(--kapuso)' : 'var(--kapamilya)';
+const isActive = (h) => !h.evicted;
+const isNominated = (h) => isActive(h) && state.nominations.has(h.id);
+const nominationMode = () => state.nominations.size > 0;
+// With nobody nominated everyone can receive a fan vote; during a nomination week only the nominees can.
+const isVotable = (h) => isActive(h) && (!nominationMode() || state.nominations.has(h.id));
+const initials = (h) => h.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+// Picks that count right now (fan picks for non-nominated housemates are kept but paused during a nomination week).
+function validPicks() {
+  return Object.fromEntries(Object.entries(state.picks).filter(([, id]) => { const h = HOUSEMATES.find((x) => x.id === id); return h && isVotable(h); }));
+}
+
+function counts() {
+  const m = new Map();
+  for (const h of HOUSEMATES) m.set(h.id, isVotable(h) && state.picks[h.team] === h.id ? 1 : 0);
+  return m;
+}
+function teamTotals(m) {
+  const t = {};
+  for (const h of HOUSEMATES) if (isVotable(h)) t[h.team] = (t[h.team] || 0) + m.get(h.id);
+  return t;
+}
+function ranksByTeam(m) {
+  const r = {};
+  for (const t of TEAMS) {
+    HOUSEMATES.filter((h) => isVotable(h) && h.team === t.id)
+      .sort((a, b) => m.get(b.id) - m.get(a.id) || a.name.localeCompare(b.name))
+      .forEach((h, i) => { r[h.id] = m.get(h.id) > 0 ? i + 1 : 0; });
+  }
+  return r;
+}
+function scopeList() {
+  if (state.tab === 'evicted') return HOUSEMATES.filter((h) => !isActive(h));
+  if (state.tab === 'nominated') return HOUSEMATES.filter(isNominated);
+  if (state.tab === 'all') return HOUSEMATES.filter(isActive);
+  return HOUSEMATES.filter((h) => isActive(h) && h.team === state.tab);
+}
+function visibleList(m) {
+  let list = scopeList();
+  const q = state.query.trim().toLowerCase();
+  if (q) list = list.filter((h) => (h.name + ' ' + h.job + ' ' + h.hometown + ' ' + teamOf(h).name + ' ' + TYPES[h.type]).toLowerCase().includes(q));
+  if (state.type !== 'all') list = list.filter((h) => h.type === state.type);
+  // During a nomination week the nominees are listed first.
+  const first = (h) => (nominationMode() && isNominated(h) ? 1 : 0);
+  if (state.sort === 'az') list.sort((a, b) => first(b) - first(a) || a.name.localeCompare(b.name));
+  else list.sort((a, b) => first(b) - first(a) || m.get(b.id) - m.get(a.id) || a.name.localeCompare(b.name));
+  return list;
+}
+
+/* ---------- Rendering ---------- */
+function renderTabs() {
+  const picks = validPicks();
+  const tabs = [
+    { id: 'all', name: 'All', mark: `${Object.keys(picks).length}/${TEAMS.length}` },
+    ...TEAMS.map((t) => ({ id: t.id, name: t.name, mark: picks[t.id] ? '✓' : '' })),
+    ...(nominationMode() ? [{ id: 'nominated', name: 'Nominated', mark: String(state.nominations.size) }] : []),
+    { id: 'evicted', name: 'Evicted', mark: String(HOUSEMATES.filter((h) => !isActive(h)).length) },
+  ];
+  $('#tabs').innerHTML = tabs.map((t) => `<button class="tab ${state.tab === t.id ? 'is-active' : ''}" role="tab" aria-selected="${state.tab === t.id}" data-tab="${t.id}">${esc(t.name)}${t.mark ? ` <span class="tab-mark">${esc(t.mark)}</span>` : ''}</button>`).join('');
+}
+
+function avatarHTML(h, extra = '') {
+  const style = `background:linear-gradient(135deg, ${h.colors[0]}, ${h.colors[1]})`;
+  const inner = h.image ? `<img src="${esc(h.image)}" alt="">` : `<span aria-hidden="true">${esc(initials(h))}</span>`;
+  return `<div class="avatar ${extra}" style="${style}">${inner}</div>`;
+}
+function chipsHTML(h) {
+  const team = teamOf(h);
+  const nominated = isNominated(h) ? `<span class="chip chip-nominated">🚨 Nominated</span>` : '';
+  return `<div class="chips"><span class="chip chip-team" style="--team:${teamColorVar(h)}">${esc(team.name)}</span><span class="chip">${esc(TYPES[h.type])}</span>${nominated}</div>`;
+}
+
+function voteLabels() {
+  return nominationMode() ? { vote: 'Vote to Save', picked: '✓ My Save Vote' } : { vote: 'Vote', picked: '✓ My Vote' };
+}
+
+function cardHTML(h, m, rank, teamTotal) {
+  const n = m.get(h.id);
+  const pct = teamTotal ? (n / teamTotal) * 100 : null;
+  const votable = isVotable(h);
+  const picked = votable && state.picks[h.team] === h.id;
+  const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
+  const rankLabel = rank ? `${medal} #${rank}` : '—';
+  const labels = voteLabels();
+  const action = !isActive(h)
+    ? `<div class="stamp">Evicted<span>Day ${h.evicted} · ${fmtDate(dayDate(h.evicted))}</span></div>`
+    : !votable
+      ? `<div class="stamp stamp-safe">Not nominated this week</div>`
+      : `<button class="vote-btn ${picked ? 'is-on' : ''}" data-vote="${h.id}" aria-pressed="${picked}" ${state.closed ? 'disabled' : ''}>
+          ${state.closed ? 'Voting closed' : picked ? labels.picked : labels.vote}
+        </button>`;
+  return `<article class="card ${picked ? 'is-picked' : ''} ${!isActive(h) ? 'is-evicted' : ''} ${isNominated(h) ? 'is-nominated' : ''}" data-id="${h.id}">
+    <div class="card-head">
+      ${avatarHTML(h)}
+      <span class="rank rank-${rank}" title="${rank ? `Rank #${rank} among ${esc(teamOf(h).name)} housemates` : 'No votes yet'}">${rankLabel}</span>
+    </div>
+    <div class="card-body">
+      ${chipsHTML(h)}
+      <h3>${esc(h.name)}</h3>
+      <p class="job">${esc(h.job)}</p>
+      <p class="meta">${h.age} · ${esc(h.hometown)} · ${isActive(h) ? `entered Day ${h.entered}` : `Day ${h.entered}–${h.evicted}`}</p>
+    </div>
+    ${isActive(h) ? `<div class="card-stats">
+      <div class="row"><strong>${n.toLocaleString()}</strong><span>${n === 1 ? 'vote' : 'votes'}</span><span class="pct">${pct === null ? '—' : pct.toFixed(1) + '%'}</span></div>
+      <div class="bar"><i style="width:${pct || 0}%"></i></div>
+    </div>` : ''}
+    ${action}
+  </article>`;
+}
+
+function renderGrid(m, ranks, totals, focusId) {
+  const grid = $('#grid');
+  const list = visibleList(m);
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty"><div>No housemates match “${esc(state.query)}”.</div><button class="btn btn-ghost" id="clear-search">Clear search</button></div>`;
+    return;
+  }
+  grid.innerHTML = list.map((h) => cardHTML(h, m, ranks[h.id] || 0, totals[h.team])).join('');
+  if (focusId) {
+    const btn = grid.querySelector(`[data-vote="${focusId}"]`);
+    if (btn) btn.focus({ preventScroll: true });
+  }
+}
+
+/* The leaderboard has its own filter (default: every housemate of the season) and ignores the ballot tab.
+   Evicted housemates are always listed at the end, after the housemates still in the house. */
+function leaderboardList(m) {
+  const scope = state.lbScope;
+  let list;
+  if (scope === 'nominated') {
+    list = HOUSEMATES.filter(isNominated);
+  } else {
+    const teamFilter = scope === 'all' ? null : scope;
+    const inHouse = HOUSEMATES.filter((h) => isActive(h) && (!teamFilter || h.team === teamFilter));
+    const gone = HOUSEMATES.filter((h) => !isActive(h) && (!teamFilter || h.team === teamFilter));
+    list = [...inHouse, ...gone];
+  }
+  const first = (h) => (nominationMode() && isNominated(h) ? 1 : 0);
+  return list.sort((a, b) => {
+    if (isActive(a) !== isActive(b)) return isActive(a) ? -1 : 1;
+    return first(b) - first(a) || m.get(b.id) - m.get(a.id) || a.name.localeCompare(b.name);
+  });
+}
+
+function renderLeaderboard(m, ranks, totals) {
+  const scope = state.lbScope;
+  const list = leaderboardList(m);
+  const nominatedView = scope === 'nominated';
+  const goneCount = list.filter((h) => !isActive(h)).length;
+  $('#lb-sub').textContent = nominatedView
+    ? `Fan save votes for the ${list.length} housemate${list.length === 1 ? '' : 's'} up for eviction this week.`
+    : scope === 'all'
+      ? `All ${list.length} housemates of the season, ranked by fan votes${goneCount ? '. Evicted housemates are listed at the end.' : '.'}`
+      : `All ${list.length} ${scope === 'kapuso' ? 'Kapuso' : 'Kapamilya'} housemates, ranked by fan votes${goneCount ? '. Evicted housemates are listed at the end.' : '.'}`;
+  const scopeSelect = $('#lb-scope');
+  scopeSelect.value = scope;
+  scopeSelect.querySelector('[value="nominated"]').hidden = !nominationMode();
+
+  // Podium: only meaningful once someone has a vote; never show zero-vote housemates on it.
+  const podium = $('#podium');
+  const voted = list.filter((h) => m.get(h.id) > 0);
+  if (!voted.length) {
+    podium.hidden = true;
+    podium.innerHTML = '';
+  } else {
+    podium.hidden = false;
+    podium.classList.toggle('is-short', voted.length < 3);
+    const scopeTotal = voted.reduce((s, h) => s + m.get(h.id), 0);
+    const medals = ['🥇', '🥈', '🥉'];
+    const heights = ['88px', '64px', '44px'];
+    podium.innerHTML = voted.slice(0, 3).map((h, i) => {
+      const pct = scopeTotal ? (m.get(h.id) / scopeTotal) * 100 : 0;
+      return `<div class="pod pod-${i + 1}">
+        <span class="medal" aria-hidden="true">${medals[i]}</span>
+        ${avatarHTML(h)}
+        <h3>${esc(h.name)}</h3>
+        <p class="meta">${m.get(h.id).toLocaleString()} ${m.get(h.id) === 1 ? 'vote' : 'votes'} · ${pct.toFixed(1)}% · ${esc(teamOf(h).name)}</p>
+        <div class="pedestal" style="--h:${heights[i]}">${i + 1}</div>
+      </div>`;
+    }).join('');
+  }
+
+  const leaderVotes = list.length ? m.get(list[0].id) : 0;
+  const labels = voteLabels();
+  let dividerDone = false;
+  $('#lb-list').innerHTML = list.map((h, i) => {
+    const n = m.get(h.id);
+    const pct = totals[h.team] ? (n / totals[h.team]) * 100 : null;
+    const barW = leaderVotes ? (n / leaderVotes) * 100 : 0;
+    const votable = isVotable(h);
+    const picked = votable && state.picks[h.team] === h.id;
+    const team = teamOf(h);
+    const pos = n > 0 ? i + 1 : '—';
+    const action = !isActive(h)
+      ? `<span class="lb-exit">Evicted ${fmtDate(dayDate(h.evicted))}</span>`
+      : !votable
+        ? `<span class="lb-exit lb-safe">Not nominated</span>`
+        : `<button class="vote-btn lb-vote ${picked ? 'is-on' : ''}" data-vote="${h.id}" aria-pressed="${picked}" ${state.closed ? 'disabled' : ''}>${state.closed ? 'Closed' : picked ? labels.picked : labels.vote}</button>`;
+    const divider = !isActive(h) && !dividerDone ? `<li class="lb-divider">Evicted housemates</li>` : '';
+    if (divider) dividerDone = true;
+    return `${divider}<li class="lb-row ${picked ? 'is-picked' : ''} ${!isActive(h) ? 'is-evicted' : ''} ${isNominated(h) ? 'is-nominated' : ''}">
+      <span class="lb-rank r${n > 0 ? i + 1 : 0}">${pos}</span>
+      ${avatarHTML(h)}
+      <div class="lb-who"><div class="lb-name">${esc(h.name)}</div><div class="lb-cat"><span style="color:${teamColorVar(h)}">${esc(team.name)}</span>${isNominated(h) ? ' <span class="lb-nom">· 🚨 Nominated</span>' : ''}</div></div>
+      <div class="bar lb-bar"><i style="width:${barW}%"></i></div>
+      <div class="lb-votes">${n.toLocaleString()}<small>${pct === null ? '—' : pct.toFixed(1) + '%'}</small></div>
+      ${action}
+    </li>`;
+  }).join('');
+}
+
+function renderStats(m) {
+  let total = 0;
+  for (const h of HOUSEMATES) total += m.get(h.id);
+  $('#stat-total').textContent = total.toLocaleString();
+  $('#stat-active').textContent = HOUSEMATES.filter(isActive).length;
+  const picks = Object.keys(validPicks()).length;
+  $('#stat-picks').textContent = `${picks} / ${TEAMS.length}`;
+  $('#stat-picks-bar').style.width = `${(picks / TEAMS.length) * 100}%`;
+}
+
+function renderScheduleChip(el, dateStr, icon, label) {
+  if (!dateStr) { el.hidden = true; return; }
+  const target = dateFromStr(dateStr);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((target - today) / 864e5);
+  if (days < 0) { el.hidden = true; return; }
+  const when = days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
+  el.hidden = false;
+  el.innerHTML = `${icon} ${label}: <strong>${esc(fmtDate(target))}</strong>&nbsp;· ${when}`;
+}
+function renderSchedule() {
+  if (state.closed) return;
+  renderScheduleChip($('#schedule-nom'), CONFIG.nextNomination, '📋', 'Next nominations');
+  renderScheduleChip($('#schedule'), CONFIG.nextEviction, '🚪', 'Next eviction night');
+}
+
+/* ---------- Nomination mode: texts, banner, editor ---------- */
+function renderModeTexts() {
+  const on = nominationMode();
+  $('#vote-title').textContent = on ? 'Vote to Save' : 'Cast your vote';
+  $('#vote-sub').textContent = on
+    ? 'These housemates are up for eviction. One save vote per team — tap again to withdraw.'
+    : 'Pick your favourite Kapuso and Kapamilya housemate. One vote per team — tap again to withdraw.';
+  $('#hero-lead').textContent = on
+    ? 'Nomination week! These housemates are up for eviction — vote to save your bet, one per team, and change it any time.'
+    : 'Pick your favourite Kapuso and Kapamilya housemate. Change your mind any time, then check the fan leaderboard and rally your fellow fans.';
+  $('#hero-cta-text').textContent = on ? 'Vote to Save' : 'Vote now';
+
+  const banner = $('#nom-banner');
+  if (!on) { banner.hidden = true; banner.innerHTML = ''; return; }
+  const nominees = HOUSEMATES.filter(isNominated);
+  const perTeam = CONFIG.nomineesPerTeam;
+  const expected = perTeam * TEAMS.length;
+  const complete = TEAMS.every((t) => nominees.filter((h) => h.team === t.id).length === perTeam);
+  const byTeam = TEAMS.map((t) => `<strong style="color:${t.id === 'kapuso' ? 'var(--kapuso)' : 'var(--kapamilya)'}">${t.name}</strong>: ${nominees.filter((h) => h.team === t.id).map((h) => esc(h.name)).join(', ') || 'none yet'}`).join(' &nbsp;·&nbsp; ');
+  const progress = complete ? `${expected} housemates are up for eviction` : `${nominees.length} of ${expected} nominees set so far — a full round is ${perTeam} Kapuso + ${perTeam} Kapamilya`;
+  banner.hidden = false;
+  banner.innerHTML = `<span class="icon" aria-hidden="true">🚨</span><div><strong>Nomination week.</strong> ${progress}${CONFIG.nextEviction ? `. Eviction night: <strong>${esc(fmtDate(dateFromStr(CONFIG.nextEviction)))}</strong>` : ''}.<span class="who">${byTeam}</span></div>`;
+}
+
+function nomineesInTeam(teamId) {
+  return HOUSEMATES.filter((h) => isActive(h) && h.team === teamId && state.nominations.has(h.id)).length;
+}
+
+function renderNomEditor() {
+  const box = $('#nom-editor');
+  box.hidden = !state.nomEditorOpen;
+  $('#nom-edit-btn').setAttribute('aria-expanded', String(state.nomEditorOpen));
+  if (!state.nomEditorOpen) { box.innerHTML = ''; return; }
+  const perTeam = CONFIG.nomineesPerTeam;
+  const expected = perTeam * TEAMS.length;
+  const groups = TEAMS.map((t) => {
+    const picked = nomineesInTeam(t.id);
+    const full = picked >= perTeam;
+    return `
+    <div class="nom-group">
+      <div class="nom-group-label" style="color:${t.id === 'kapuso' ? 'var(--kapuso)' : 'var(--kapamilya)'}">${esc(t.name)} <span class="nom-count">${picked} / ${perTeam}</span></div>
+      <div class="nom-chips">${HOUSEMATES.filter((h) => isActive(h) && h.team === t.id).map((h) => `<button class="nom-chip" data-nom="${h.id}" data-full="${full}" aria-pressed="${state.nominations.has(h.id)}">${esc(h.name)}</button>`).join('')}</div>
+    </div>`;
+  }).join('');
+  const total = state.nominations.size;
+  const complete = TEAMS.every((t) => nomineesInTeam(t.id) === perTeam);
+  box.innerHTML = `
+    <div class="nom-editor-head">
+      <strong>Set this week’s nominations</strong>
+      <span>A nomination round is <strong>${expected} housemates</strong>: ${perTeam} Kapuso and ${perTeam} Kapamilya. Tap the housemates who are up for eviction. While any are selected the poll switches to <em>Vote to Save</em> for them only; with none selected it is a plain fan vote. This browser remembers your choice — use “Copy link” so other fans see the same nominations.</span>
+    </div>
+    <div class="nom-groups">${groups}</div>
+    <div class="nom-status ${complete ? 'is-complete' : ''}">${complete ? `✓ Full nomination round set: ${expected} housemates` : `Nominees set: ${total} / ${expected}`}</div>
+    <div class="nom-editor-actions">
+      <button class="btn btn-ghost btn-sm" id="nom-clear">Clear nominations</button>
+      <button class="btn btn-ghost btn-sm" id="nom-copy" ${total ? '' : 'disabled'}>🔗 Copy link with nominations</button>
+      <button class="btn btn-primary btn-sm" id="nom-done">Done</button>
+    </div>`;
+}
+
+function renderAll(opts = {}) {
+  if (!nominationMode() && state.tab === 'nominated') state.tab = 'all';
+  if (state.lbScope === 'nominated' && !nominationMode()) state.lbScope = 'all';
+  const m = counts();
+  const ranks = ranksByTeam(m);
+  const totals = teamTotals(m);
+  renderTabs();
+  renderModeTexts();
+  renderNomEditor();
+  renderGrid(m, ranks, totals, opts.focusId);
+  renderLeaderboard(m, ranks, totals);
+  renderStats(m);
+  renderSchedule();
+  if (opts.focusNom) {
+    const chip = $('#nom-editor') && $(`[data-nom="${opts.focusNom}"]`);
+    if (chip) chip.focus({ preventScroll: true });
+  }
+}
+
+/* ---------- Voting ---------- */
+function toggleVote(id) {
+  if (state.closed) return;
+  const h = HOUSEMATES.find((x) => x.id === id);
+  if (!h || !isActive(h)) return;
+  const current = state.picks[h.team];
+  if (current === id) {
+    delete state.picks[h.team];
+    toast(`Vote withdrawn from ${h.name}`);
+  } else {
+    state.picks[h.team] = id;
+    toast(current ? `Vote moved to ${h.name}` : `You voted to save ${h.name} 🎉`);
+    const btn = document.querySelector(`[data-vote="${id}"]`);
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2);
+    }
+    submitVote(h, current ? 'switch' : 'cast');
+  }
+  save();
+  renderAll({ focusId: id });
+}
+
+// Hook for a real backend. Replace the body with e.g.
+//   fetch('/api/vote', { method: 'POST', body: JSON.stringify({ housemateId, action, previousId }) })
+function submitVote(housemate, action, previousId) {
+  const payload = { housemateId: housemate.id, team: housemate.team, action, previousId, at: new Date().toISOString() };
+  void payload; // Intentionally a no-op for the static build.
+}
+
+/* ---------- Toast & confetti ---------- */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+const canvas = $('#confetti');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let rafId = null;
+function sizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(innerWidth * dpr);
+  canvas.height = Math.floor(innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeCanvas();
+addEventListener('resize', sizeCanvas);
+
+function burst(x, y) {
+  if (prefersReducedMotion.matches) return;
+  const colors = ['#ffc940', '#ff6b35', '#3ba2ff', '#ff5a5f', '#ffffff'];
+  for (let i = 0; i < 80; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 3 + Math.random() * 8;
+    particles.push({
+      x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4,
+      w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .35,
+      color: colors[i % colors.length], life: 1, decay: .012 + Math.random() * .012,
+    });
+  }
+  if (!rafId) loop();
+}
+function loop() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  particles = particles.filter((p) => p.life > 0);
+  if (!particles.length) { rafId = null; return; }
+  for (const p of particles) {
+    p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+    ctx.save();
+    ctx.globalAlpha = Math.max(p.life, 0);
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    ctx.restore();
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+/* ---------- Deadline tick ---------- */
+function tick() {
+  const el = $('#schedule');
+  renderSchedule();
+  if (!CONFIG.deadline) {
+    if (state.closed) { state.closed = false; renderAll(); }
+    return;
+  }
+  const diff = new Date(CONFIG.deadline) - Date.now();
+  if (diff <= 0) {
+    $('#schedule-nom').hidden = true;
+    el.hidden = false;
+    el.innerHTML = '🔒 Voting has closed';
+    if (!state.closed) { state.closed = true; renderAll(); }
+    return;
+  }
+}
+
+/* ---------- Theme ---------- */
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  const dark = state.theme === 'dark';
+  $('#icon-sun').style.display = dark ? '' : 'none';
+  $('#icon-moon').style.display = dark ? 'none' : '';
+}
+$('#theme-btn').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(); save();
+});
+
+/* ---------- Events ---------- */
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  state.tab = b.dataset.tab;
+  renderAll();
+});
+$('#grid').addEventListener('click', (e) => {
+  if (e.target.closest('#clear-search')) {
+    state.query = ''; $('#search').value = ''; renderAll(); $('#search').focus(); return;
+  }
+  const b = e.target.closest('[data-vote]');
+  if (b) toggleVote(b.dataset.vote);
+});
+$('#lb-list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-vote]');
+  if (b) toggleVote(b.dataset.vote);
+});
+function renderGridOnly() {
+  const m = counts();
+  renderGrid(m, ranksByTeam(m), teamTotals(m));
+}
+$('#search').addEventListener('input', (e) => { state.query = e.target.value; renderGridOnly(); });
+$('#type').addEventListener('change', (e) => { state.type = e.target.value; renderGridOnly(); });
+$('#sort').addEventListener('change', (e) => { state.sort = e.target.value; renderGridOnly(); });
+$('#lb-scope').addEventListener('change', (e) => {
+  state.lbScope = e.target.value;
+  const m = counts();
+  renderLeaderboard(m, ranksByTeam(m), teamTotals(m));
+});
+
+/* ---------- Nomination editor ---------- */
+function shareUrl() {
+  const base = location.href.split('#')[0];
+  return nominationMode() ? `${base}#nom=${[...state.nominations].join(',')}` : base;
+}
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch (_) { toast('Could not copy — copy the address from your browser instead'); }
+}
+$('#nom-edit-btn').addEventListener('click', () => {
+  state.nomEditorOpen = !state.nomEditorOpen;
+  renderAll();
+  if (state.nomEditorOpen) { const chip = $('#nom-editor .nom-chip'); if (chip) chip.focus({ preventScroll: true }); }
+});
+$('#nom-editor').addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-nom]');
+  if (chip) {
+    const id = chip.dataset.nom;
+    const h = HOUSEMATES.find((x) => x.id === id);
+    if (state.nominations.has(id)) {
+      state.nominations.delete(id);
+    } else {
+      const perTeam = CONFIG.nomineesPerTeam;
+      if (h && nomineesInTeam(h.team) >= perTeam) {
+        toast(`Only ${perTeam} nominees per team (${perTeam * TEAMS.length} in total) — untick one first`);
+        return;
+      }
+      state.nominations.add(id);
+    }
+    saveNominations();
+    renderAll({ focusNom: id });
+    return;
+  }
+  if (e.target.closest('#nom-clear')) {
+    state.nominations.clear();
+    saveNominations();
+    renderAll({ focusNom: $('#nom-editor .nom-chip') && $('#nom-editor .nom-chip').dataset.nom });
+    toast('Nominations cleared — back to a plain fan vote');
+    return;
+  }
+  if (e.target.closest('#nom-copy')) { copyText(shareUrl(), 'Link copied — anyone who opens it sees these nominations'); return; }
+  if (e.target.closest('#nom-done')) {
+    state.nomEditorOpen = false;
+    renderAll();
+    $('#nom-edit-btn').focus();
+  }
+});
+$('#reset-btn').addEventListener('click', () => {
+  if (!Object.keys(state.picks).length) { toast('You have no votes to reset'); return; }
+  if (!confirm('Withdraw all of your votes?')) return;
+  state.picks = {};
+  save(); renderAll();
+  toast('All votes withdrawn');
+});
+$('#share-btn').addEventListener('click', async () => {
+  const text = nominationMode()
+    ? `Nomination week! Vote to save your bets in the ${CONFIG.show} fan poll!`
+    : `Sino ang Big Winner mo? Vote for your favourite housemates in the ${CONFIG.show} fan poll!`;
+  const data = { title: document.title, text, url: shareUrl() };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await copyText(shareUrl(), 'Link copied to clipboard');
+  } catch (_) { /* user cancelled share */ }
+});
+$('#export-btn').addEventListener('click', () => {
+  const m = counts();
+  const list = leaderboardList(m);
+  const total = list.reduce((s, h) => s + m.get(h.id), 0);
+  const rows = [['Rank', 'Housemate', 'Team', 'Type', 'Status', 'Nominated', 'Votes', 'Share %']];
+  list.forEach((h, i) => rows.push([
+    m.get(h.id) > 0 ? i + 1 : '', h.name, teamOf(h).name, TYPES[h.type],
+    isActive(h) ? 'In the house' : `Evicted ${fmtDate(dayDate(h.evicted))}`,
+    isNominated(h) ? 'Yes' : 'No', m.get(h.id), total ? ((m.get(h.id) / total) * 100).toFixed(1) : '',
+  ]));
+  const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'pbb-fan-vote-results.csv' });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Results exported as CSV');
+});
+
+/* ---------- Boot ---------- */
+load();
+// A nomination link pasted into an already-open tab changes only the hash, so react to that too.
+addEventListener('hashchange', () => {
+  const m = location.hash.match(/nom=([^&]+)/);
+  if (!m) return;
+  state.nominations = parseNominations(decodeURIComponent(m[1]));
+  saveNominations();
+  renderAll();
+});
+(function init() {
+  document.title = `${CONFIG.title} — ${CONFIG.show}`;
+  $('#site-title').textContent = CONFIG.title;
+  $('#footer-title').textContent = CONFIG.title;
+  $('#hero-eyebrow').textContent = `${CONFIG.show} · Unofficial fan poll`;
+  $('#footer-asof').textContent = CONFIG.asOf;
+  const open = !CONFIG.deadline || new Date(CONFIG.deadline) > Date.now();
+  if (!open) state.closed = true;
+  const picks = Object.keys(validPicks()).length;
+  if (picks) toast(`Welcome back — your ${picks} vote${picks === 1 ? ' is' : 's are'} saved`);
+  applyTheme();
+  renderAll();
+  setInterval(tick, 60000);
+})();
+</script>
+</body>
+</html>
